@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # generate-thumbs.sh - Ekstrak frame pertama dari video untuk thumbnail
+# EDIT VIDEO_BASE DI BAWAH INI ke folder tempat Anda simpan file .mp4
 
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 THUMBS_DIR="$PROJECT_DIR/thumbs"
-VIDEO_BASE="/run/media/r4mzy/DATA/wallpaper"
+VIDEO_BASE="$HOME/Videos/wallpaper"  # ← GANTI INI ke path video Anda
 
 mkdir -p "$THUMBS_DIR"
 
 # Daftar video (harus cocok dengan index.html)
+# FORMAT: ["nama-thumbnail.jpg"]="nama-file-video.mp4"
 declare -A VIDEOS=(
     ["91562-629172467_medium.jpg"]="91562-629172467_medium.mp4"
     ["257749_medium.jpg"]="257749_medium.mp4"
