@@ -119,27 +119,7 @@
 
     /* Label judul wallpaper di bawah panel */
     .strip-label {
-      position: absolute;
-      bottom: 14px;
-      left: 18px;
-      right: 18px;
-      padding: 6px 12px;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(6px);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      text-align: center;
-      transform: skewX(16deg);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    .strip-card:hover .strip-label,
-    .strip-card.focused .strip-label {
-      opacity: 1;
+      display: none;
     }
   </style>
 </head>
