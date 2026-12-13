@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper Strip Selector
+GenericName=Video Wallpaper Selector
+Comment=Open interactive skewed strip to select video wallpaper
+Exec=/home/r4mzy/.local/share/wallpaper-selector/launch.sh
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Graphics;Settings;DesktopSettings;
+StartupNotify=true
+StartupWMClass=wallpaper-strip-selector

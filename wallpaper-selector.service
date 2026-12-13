@@ -1,0 +1,26 @@
+[Unit]
+Description=Wallpaper Strip Selector Server
+Description[ID]=Server HTTP untuk Wallpaper Strip Selector (Smart Video Wallpaper Reborn)
+After=graphical-session.target plasma-plasmashell.service
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/r4mzy/.local/share/wallpaper-selector/server.py
+WorkingDirectory=/home/r4mzy/.local/share/wallpaper-selector
+Restart=on-failure
+RestartSec=5
+Environment=DISPLAY=:0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/r4mzy/.local/share/wallpaper-selector
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallpaper Strip Selector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: transparent !important;
+    }
+
+    body {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .strip-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      height: 40vh;
+      max-height: 420px;
+      min-height: 280px;
+      width: 96vw;
+      max-width: 1600px;
+      padding: 16px 28px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Panel jajaran genjang (miring) - bersih tanpa latar/border abu-abu */
+    .strip-card {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      transform: skewX(-16deg);
+      overflow: hidden;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      background: transparent;
+      pointer-events: auto;
+      transition:
+        flex 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Active/Applied wallpaper indicator */
+    .strip-card.active {
+      box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.85), 0 16px 36px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Meluruskan kembali gambar di dalam panel & mengisi penuh area miring */
+    .strip-card img {
+      position: absolute;
+      top: -2%;
+      left: -25%;
+      width: 150%;
+      height: 104%;
+      object-fit: cover;
+      transform: skewX(16deg) scale(1.06);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      filter: brightness(1);
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Efek Hover: Panel melebar, naik, dan gambar di dalamnya zoom */
+    .strip-card:hover {
+      flex: 1.85;
+      transform: skewX(-16deg) translateY(-10px) scale(1.04);
+      box-shadow: 0 20px 45px rgba(56, 189, 248, 0.28);
+      z-index: 10;
+    }
+
+    .strip-card:hover img {
+      transform: skewX(16deg) scale(1.16);
+      filter: brightness(1.06);
+    }
+
+    /* State Fokus Keyboard */
+    .strip-card.focused {
+      outline: none;
+      flex: 1.85;
+      transform: skewX(-16deg) translateY(-10px) scale(1.04);
+      box-shadow: 0 20px 45px rgba(56, 189, 248, 0.28);
+      z-index: 10;
+    }
+
+    .strip-card.focused img {
+      transform: skewX(16deg) scale(1.16);
+      filter: brightness(1.06);
+    }
+
+    /* Label judul wallpaper di bawah panel */
+    .strip-label {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      right: 18px;
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-align: center;
+      transform: skewX(16deg);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .strip-card:hover .strip-label,
+    .strip-card.focused .strip-label {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="strip-container" id="stripContainer"></div>
+
+  <script>
+    const wallpapers = [
+      {
+        title: "91562",
+        thumb: "thumbs/91562-629172467_medium.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/91562-629172467_medium.mp4"
+      },
+      {
+        title: "257749",
+        thumb: "thumbs/257749_medium.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/257749_medium.mp4"
+      },
+      {
+        title: "Galaxy Within",
+        thumb: "thumbs/a-galaxy-within.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/a-galaxy-within.3840x2160.mp4"
+      },
+      {
+        title: "Anime Girl Void",
+        thumb: "thumbs/anime-girl-black-void.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/anime-girl-black-void-moewalls-com.mp4"
+      },
+      {
+        title: "Blue Dragon",
+        thumb: "thumbs/blue-dragon-logo.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/blue-dragon-logo.3840x2160.mp4"
+      },
+      {
+        title: "Celestial Veil",
+        thumb: "thumbs/celestial-veil.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/celestial-veil.3840x2160.mp4"
+      },
+      {
+        title: "Fallen Knight",
+        thumb: "thumbs/fallen-knight.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/fallen-knight-blossom-field.3840x2160.mp4"
+      },
+      {
+        title: "Faust Limbus",
+        thumb: "thumbs/faust-limbus-company.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/faust-limbus-company.3840x2160.mp4"
+      },
+      {
+        title: "Gamer Eye Neon",
+        thumb: "thumbs/gamer-eye-purple-neon.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/gamer-eye-purple-neon-moewalls-com.mp4"
+      },
+      {
+        title: "Mahoraga Wheel",
+        thumb: "thumbs/mahoraga-wheel.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/mahoraga-wheel-of-adaptation.1920x1080.mp4"
+      },
+      {
+        title: "Nemvira Black Hole",
+        thumb: "thumbs/nemvira-black-hole.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/nemvira-black-hole-moewalls-com.mp4"
+      },
+      {
+        title: "Phantom Blade Zero",
+        thumb: "thumbs/phantom-blade-zero.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/phantom-blade-zero-heart-lake.3840x2160.mp4"
+      },
+      {
+        title: "Rotating Black Hole",
+        thumb: "thumbs/rotating-black-hole.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/rotating-black-hole.1920x1080.mp4"
+      },
+      {
+        title: "Samurai Spirit",
+        thumb: "thumbs/samurai-spirit.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/samurai-spirit-under-the-moon.3840x2160.mp4"
+      },
+      {
+        title: "Silver Dragon",
+        thumb: "thumbs/silver-dragon.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/silver-dragon.3840x2160.mp4"
+      },
+      {
+        title: "Vagabon Musashi",
+        thumb: "thumbs/vagabon-miyamoto.jpg",
+        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4"
+      }
+    ];
+
+    const container = document.getElementById("stripContainer");
+
+    wallpapers.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "strip-card";
+      card.tabIndex = 0;
+      card.innerHTML = `
+        <img src="${item.thumb}" alt="${item.title}" />
+        <div class="strip-label">${item.title}</div>
+      `;
+
+      card.addEventListener("click", () => applyWallpaper(item, card));
+      container.appendChild(card);
+    });
+
+    const cardElements = document.querySelectorAll(".strip-card");
+
+    async function applyWallpaper(item, cardEl = null) {
+      try {
+        const res = await fetch("http://127.0.0.1:8765/set-wallpaper", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ video: item.videoPath })
+        });
+
+        if (!res.ok) throw new Error("Gagal menjalankan skrip (HTTP " + res.status + ")");
+        const data = await res.json();
+        if (data.status !== "ok") throw new Error(data.error || "Unknown error");
+
+        // Mark the applied card as active
+        if (cardEl) {
+          cardElements.forEach((el) => el.classList.remove("active"));
+          cardEl.classList.add("active");
+        }
+      } catch (err) {
+        console.error("Error applying wallpaper:", err);
+      }
+    }
+
+    function closeWindow() {
+      // Sinyal penutupan bersih untuk Qt WebEngine tanpa navigasi URL yang memicu error dialog
+      document.title = "__CLOSE_WINDOW__";
+      try { window.close(); } catch (e) {}
+    }
+
+    let focusedIndex = -1;
+
+    function updateFocusStyles() {
+      cardElements.forEach((card, i) => {
+        if (i === focusedIndex) {
+          card.classList.add("focused");
+        } else {
+          card.classList.remove("focused");
+        }
+      });
+    }
+
+    function focusCard(index) {
+      if (index >= 0 && index < cardElements.length) {
+        focusedIndex = index;
+        cardElements[index].focus();
+        updateFocusStyles();
+      }
+    }
+
+    function initFocus() {
+      if (cardElements.length > 0) {
+        focusCard(0);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeWindow();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const nextIndex = Math.min(focusedIndex + 1, wallpapers.length - 1);
+        focusCard(nextIndex);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const prevIndex = Math.max(focusedIndex - 1, 0);
+        focusCard(prevIndex);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (focusedIndex >= 0) applyWallpaper(wallpapers[focusedIndex], cardElements[focusedIndex]);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        focusCard(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        focusCard(cardElements.length - 1);
+      }
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initFocus);
+    } else {
+      initFocus();
+    }
+  </script>
+</body>
+</html>
