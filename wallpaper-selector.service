@@ -6,8 +6,8 @@ Wants=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /home/r4mzy/.local/share/wallpaper-selector/server.py
-WorkingDirectory=/home/r4mzy/.local/share/wallpaper-selector
+ExecStart=/usr/bin/python3 %h/.local/share/wallpaper-selector/server.py
+WorkingDirectory=%h/.local/share/wallpaper-selector
 Restart=on-failure
 RestartSec=5
 Environment=DISPLAY=:0
@@ -20,7 +20,7 @@ NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/home/r4mzy/.local/share/wallpaper-selector
+ReadWritePaths=%h/.local/share/wallpaper-selector
 
 [Install]
 WantedBy=default.target

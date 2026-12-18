@@ -12,7 +12,7 @@ from PySide6.QtCore import QCoreApplication, QTimer, Slot
 from PySide6.QtDBus import QDBusConnection, QDBusInterface, QDBusMessage, QDBusArgument
 from PySide6.QtGui import QKeySequence
 
-LAUNCH_SCRIPT = "/home/r4mzy/.local/share/wallpaper-selector/launch.sh"
+LAUNCH_SCRIPT = os.path.expanduser("~/.local/share/wallpaper-selector/launch.sh")
 COMPONENT_NAME = "wallpaper-selector"
 SHORTCUT_NAME = "_launch"
 SHORTCUT_KEY = QKeySequence("Meta+Alt+W")

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # generate-thumbs.sh - Ekstrak frame pertama dari video untuk thumbnail
-# EDIT VIDEO_BASE DI BAWAH INI ke folder tempat Anda simpan file .mp4
+# EDIT VIDEO_BASE di bawah atau set env var: export VIDEO_BASE="$HOME/Videos/wallpaper"
+# Default: ~/Videos/wallpaper (override dengan env var VIDEO_BASE)
 
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 THUMBS_DIR="$PROJECT_DIR/thumbs"
-VIDEO_BASE="$HOME/Videos/wallpaper"  # ← GANTI INI ke path video Anda
+VIDEO_BASE="${VIDEO_BASE:-$HOME/Videos/wallpaper}"  # Default portable, bisa di-override via env
 
 mkdir -p "$THUMBS_DIR"
 

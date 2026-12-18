@@ -127,86 +127,96 @@
   <div class="strip-container" id="stripContainer"></div>
 
   <script>
+    // ============================================================
+    // KONFIGURASI WALLPAPER — EDIT SESUAI FILE VIDEO ANDA
+    // ============================================================
+    // - videoPath: HARUS absolut + prefix "file://" (wajib oleh Smart Video Wallpaper Reborn)
+    // - thumb: relatif dari index.html ke file JPG di folder thumbs/
+    // - Ganti path di bawah dengan lokasi file .mp4 Anda yang sebenarnya
+    // ============================================================
+    const VIDEO_BASE = "file:///home/user/Videos/wallpaper";  // ← GANTI INI ke path absolut folder video Anda
+    // Contoh: const VIDEO_BASE = "file:///home/r4mzy/Videos/wallpaper";
+
     const wallpapers = [
       {
         title: "91562",
         thumb: "thumbs/91562-629172467_medium.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/91562-629172467_medium.mp4"
+        videoPath: VIDEO_BASE + "/91562-629172467_medium.mp4"
       },
       {
         title: "257749",
         thumb: "thumbs/257749_medium.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/257749_medium.mp4"
+        videoPath: VIDEO_BASE + "/257749_medium.mp4"
       },
       {
         title: "Galaxy Within",
         thumb: "thumbs/a-galaxy-within.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/a-galaxy-within.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/a-galaxy-within.3840x2160.mp4"
       },
       {
         title: "Anime Girl Void",
         thumb: "thumbs/anime-girl-black-void.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/anime-girl-black-void-moewalls-com.mp4"
+        videoPath: VIDEO_BASE + "/anime-girl-black-void-moewalls-com.mp4"
       },
       {
         title: "Blue Dragon",
         thumb: "thumbs/blue-dragon-logo.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/blue-dragon-logo.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/blue-dragon-logo.3840x2160.mp4"
       },
       {
         title: "Celestial Veil",
         thumb: "thumbs/celestial-veil.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/celestial-veil.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/celestial-veil.3840x2160.mp4"
       },
       {
         title: "Fallen Knight",
         thumb: "thumbs/fallen-knight.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/fallen-knight-blossom-field.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/fallen-knight-blossom-field.3840x2160.mp4"
       },
       {
         title: "Faust Limbus",
         thumb: "thumbs/faust-limbus-company.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/faust-limbus-company.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/faust-limbus-company.3840x2160.mp4"
       },
       {
         title: "Gamer Eye Neon",
         thumb: "thumbs/gamer-eye-purple-neon.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/gamer-eye-purple-neon-moewalls-com.mp4"
+        videoPath: VIDEO_BASE + "/gamer-eye-purple-neon-moewalls-com.mp4"
       },
       {
         title: "Mahoraga Wheel",
         thumb: "thumbs/mahoraga-wheel.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/mahoraga-wheel-of-adaptation.1920x1080.mp4"
+        videoPath: VIDEO_BASE + "/mahoraga-wheel-of-adaptation.1920x1080.mp4"
       },
       {
         title: "Nemvira Black Hole",
         thumb: "thumbs/nemvira-black-hole.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/nemvira-black-hole-moewalls-com.mp4"
+        videoPath: VIDEO_BASE + "/nemvira-black-hole-moewalls-com.mp4"
       },
       {
         title: "Phantom Blade Zero",
         thumb: "thumbs/phantom-blade-zero.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/phantom-blade-zero-heart-lake.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/phantom-blade-zero-heart-lake.3840x2160.mp4"
       },
       {
         title: "Rotating Black Hole",
         thumb: "thumbs/rotating-black-hole.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/rotating-black-hole.1920x1080.mp4"
+        videoPath: VIDEO_BASE + "/rotating-black-hole.1920x1080.mp4"
       },
       {
         title: "Samurai Spirit",
         thumb: "thumbs/samurai-spirit.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/samurai-spirit-under-the-moon.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/samurai-spirit-under-the-moon.3840x2160.mp4"
       },
       {
         title: "Silver Dragon",
         thumb: "thumbs/silver-dragon.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/silver-dragon.3840x2160.mp4"
+        videoPath: VIDEO_BASE + "/silver-dragon.3840x2160.mp4"
       },
       {
         title: "Vagabon Musashi",
         thumb: "thumbs/vagabon-miyamoto.jpg",
-        videoPath: "file:///run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4"
+        videoPath: VIDEO_BASE + "/vagabon-miyamoto-musashi.1920x1080.mp4"
       }
     ];
 

@@ -1,0 +1,25 @@
+[Unit]
+Description=Wallpaper Selector Global Shortcut Daemon
+Description[ID]=Daemon shortcut global untuk Wallpaper Strip Selector (Meta+Alt+W)
+After=graphical-session.target plasma-plasmashell.service
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/wallpaper-selector/shortcut_daemon.py
+WorkingDirectory=%h/.local/share/wallpaper-selector
+Restart=on-failure
+RestartSec=5
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/wallpaper-selector
+
+[Install]
+WantedBy=default.target

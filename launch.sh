@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # launch.sh - Buka Wallpaper Strip Selector (Native Qt preferred, browser fallback)
+# Portable: uses relative paths from script location
 
 set -euo pipefail
 
-PROJECT_DIR="/home/r4mzy/.local/share/wallpaper-selector"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="${SCRIPT_DIR}"
 SERVER_URL="http://127.0.0.1:8765/index.html"
 
 # Fungsi: cek apakah server sudah jalan
@@ -39,7 +41,7 @@ start_server() {
 open_qt_native() {
     echo "[INFO] Opening native Qt overlay (true Wayland transparency)..."
     cd "$PROJECT_DIR"
-    
+
     # Check if PySide6 is available
     if python3 -c "import PySide6.QtWebEngineWidgets" 2>/dev/null; then
         python3 wallpaper_selector_qt_native.py &
